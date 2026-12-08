@@ -1,6 +1,20 @@
 import { UpcomingDateItem } from '../types';
 
-export const DEFAULT_UPCOMING_DATES: UpcomingDateItem[] = [
+function isStillUpcoming(item: UpcomingDateItem, now = new Date()): boolean {
+  // Read the first date in the label; for date ranges, use the start date.
+  const match = item.text.match(/(\\d{1,2})(?:\\s*[-–]\\s*\\d{1,2})?\\.(\\d{1,2})\\.(\\d{4})/);
+  if (!match) return true;
+  const [, day, month, year] = match;
+  const eventDate = new Date(Number(year), Number(month) - 1, Number(day));
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return eventDate >= today;
+}
+
+function filterUpcomingDates(items: UpcomingDateItem[]): UpcomingDateItem[] {
+  return items.filter((item) => isStillUpcoming(item));
+}
+
+export const DEFAULT_UPCOMING_DATES: UpcomingDateItem[] = filterUpcomingDates([
   { text: "3.10.2026 - Matka a dcera", url: "workshops/matka-a-dcera.html" },
   { text: "4.10.2026 - Umění potěšit ženu", url: "workshops/umeni-potesit-zenu.html" },
   { text: "18.10.2026 - Umění potěšit muže", url: "workshops/umeni-potesit-muze.html" },
@@ -11,7 +25,7 @@ export const DEFAULT_UPCOMING_DATES: UpcomingDateItem[] = [
   { text: "10.4.2027 - Matka a dcera", url: "workshops/matka-a-dcera.html" },
   { text: "11.4.2027 - Byla jsem těhotná", url: "workshops/byla-jsem-tehotna-ale.html" },
   { text: "23-25.4.2027 - Ženská Esence - Beltane", url: "workshops/zenska-esence-no.html" }
-];
+]);
 
 export async function fetchLiveUpcomingDates(lang: 'CZ' | 'NO' | 'EN' = 'CZ'): Promise<UpcomingDateItem[]> {
   const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwrA4qfZdmzOWaRdbIgtDqL0VO5NpURvNBU-5GdnmJ__3cBPbK4Hy-b5vkn1P0FJo0F/exec?api=json";
@@ -41,7 +55,7 @@ export async function fetchLiveUpcomingDates(lang: 'CZ' | 'NO' | 'EN' = 'CZ'): P
         }
       }
       if (items.length > 0) {
-        return items;
+        return filterUpcomingDates(items);
       }
     }
   } catch (err) {
