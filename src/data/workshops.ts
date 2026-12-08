@@ -222,8 +222,8 @@ export const WORKSHOPS: WorkshopItem[] = [
       dates: '11.–13. prosince 2026',
       schedule: 'Pátek 11. 12.: 17:00–21:00\nSobota 12. 12.: 10:00–23:00\nNeděle 13. 12.: 10:00–15:00',
       location: 'Kamenný Újezd 38, Nýřany',
-      price: 'Cena na dotaz',
-      note: 'Cena se potvrzuje při dotazu; kontaktujte prosím Danielu.'
+      price: '5 400 Kč',
+      note: ''
     }
   },
   {
