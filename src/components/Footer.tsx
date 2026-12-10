@@ -115,6 +115,12 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="copyright">
             © 2026 Všechna práva vyhrazena | Daniela Torp
           </div>
+          <div className="company-details" style={{ marginTop: '12px', fontSize: '12px', lineHeight: 1.7, color: 'var(--color-text-muted)' }}>
+            <strong>Provozovatel</strong><br />
+            DL Medicom s.r.o.<br />
+            Kamenný Újezd 83, Nýřany<br />
+            IČO: 04102398
+          </div>
         </div>
       </div>
     </footer>
