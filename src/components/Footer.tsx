@@ -115,6 +115,17 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="copyright">
             © 2026 Všechna práva vyhrazena | Daniela Torp
           </div>
+          <div style={{ marginTop: '8px', fontSize: '12px', color: 'var(--color-text-muted)' }}>
+            Online rezervace ·{' '}
+            <a
+              href="https://bookei.app.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--color-primary)', fontWeight: 600, textDecoration: 'underline' }}
+            >
+              Vyzkoušejte zdarma na Bookei
+            </a>
+          </div>
           <div className="company-details" style={{ marginTop: '12px', fontSize: '12px', lineHeight: 1.7, color: 'var(--color-text-muted)' }}>
             <strong>Provozovatel</strong><br />
             DL Medicom s.r.o.<br />
